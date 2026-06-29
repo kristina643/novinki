@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Новинки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Mulish:wght@400;600&display=swap" rel="stylesheet" />
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Mulish', sans-serif;
+    background: #fff;
+    color: #111111;
+  }
+
+  /* ── SECTION ── */
+  .novinki {
+    padding: 60px 20px 80px;
+  }
+
+  .novinki__inner {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+
+  /* ── HEADING ── */
+  .novinki__title {
+    font-family: 'Tenor Sans', serif;
+    font-size: 64px;
+    font-weight: normal;
+    letter-spacing: -0.04em;
+    color: #661E24;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  /* ── GRID ── */
+  .novinki__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: #F5F1EC;
+    border-radius: 20px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    min-height: 460px;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+  }
+
+  /* Default state content */
+  .card__default {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    transition: opacity 0.3s ease;
+  }
+
+  .card__img-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+
+  .card__img {
+    max-width: 280px;
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    max-height: 260px;
+  }
+
+  .card__meta {
+    margin-top: auto;
+  }
+
+	.card__badge {
+		background: #E7DBDE;
+		border-radius: 4px;
+		font-size: 16px;
+		font-family: 'Tenor Sans', serif;
+		color: #661E24;
+		text-align: center;
+		padding: 8px 13px;
+		position: absolute;
+		right: 32px;
+		top: 32px;
+	}
+
+  .card__name-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+
+  .card__name {
+    font-family: 'Tenor Sans', serif;
+    font-size: 32px;
+    font-weight: normal;
+    letter-spacing: -0.04em;
+    color: #661E24;
+  }
+
+  .card__price {
+    font-family: 'Mulish', sans-serif;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    color: #111111;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .card__desc {
+    font-family: 'Mulish', sans-serif;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    color: #111111;
+  }
+
+  /* ── HOVER STATE ── */
+  .card__hover {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card__hover-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 20px;
+		scale: 1.05;
+    transition: 0.5s;
+  }
+
+  /* Bottom bar on hover */
+  .card__hover-bar {
+    position: absolute;
+    bottom: 32px;
+    left: 32px;
+    right: 32px;
+    z-index: 2;
+  }
+
+  /* "В корзину" button — full width, white */
+  .card__btn-cart {
+    position: relative;
+    width: 100%;
+    height: 56px;
+    background: #FFFFFF;
+    border: none;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 20px;
+    gap: 10px;
+    font-family: 'Mulish', sans-serif;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    color: #111111;
+    cursor: pointer;
+    overflow: hidden;
+		background-image: linear-gradient(to right, #E7DBDE 50%, #FFFFFF 50%);
+		background-size: 200% 100%;
+		background-position: 100% 0;
+		transition: background-position 0.5s ease;
+  }
+
+  .card__btn-cart:hover {
+   	background-position: 0 0;
+  }
+
+  .card__btn-cart-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+		line-height: 1;
+  }
+
+  /* Color swatches overlaid on the left of the button */
+  .card__colors {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 1;
+  }
+
+  .color-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: block;
+    flex-shrink: 0;
+    position: relative;
+    cursor: pointer;
+  }
+
+	.color-swatch:before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: block;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(0, 0, 0, 0.2));
+    border-radius: 100px;
+	}
+
+  .color-swatch.active::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 1px solid #661E24;
+		background: #FFFFFF;
+		z-index: -1;
+  }
+
+  /* ── HOVER TRIGGER ── */
+  .card:hover .card__default {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .card:hover .card__hover {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+	.card:hover .card__hover-img {
+		scale: 1;
+	}
+
+  /* ── CTA BUTTON ── */
+  .novinki__cta {
+    display: flex;
+    justify-content: center;
+    margin-top: 48px;
+  }
+
+  .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #BB576D;
+    color: #fff;
+    border: none;
+    border-radius: 100px;
+    padding: 17px 30px 17px 36px;
+    font-family: 'Mulish', sans-serif;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    text-decoration: none;
+    background-image: linear-gradient(to right, #661E24 50%, #BB576D 50%);
+		background-size: 200% 100%;
+		background-position: 100% 0;
+		transition: background-position 0.5s ease;
+  }
+
+  .btn-cta:hover {
+    background-position: 0 0;
+  }
+
+  .btn-cta svg {
+    flex-shrink: 0;
+  }
+
+  /* ── MOBILE CART (visible only on touch/mobile, in normal flow) ── */
+  .card__mobile-cart {
+    display: none; /* hidden by default on desktop */
+    margin-top: 20px;
+  }
+
+  /* ── RESPONSIVE ── */
+
+  /* Tablet: 768px – 1023px */
+  @media (max-width: 1023px) {
+    .novinki__title {
+      font-size: 48px;
+    }
+
+    .novinki__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card__name {
+      font-size: 26px;
+    }
+  }
+
+  /* Mobile: up to 767px */
+  @media (max-width: 767px) {
+    .novinki {
+      padding: 40px 16px 60px;
+    }
+
+    .novinki__title {
+      font-size: 36px;
+      margin-bottom: 32px;
+    }
+
+    .novinki__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      min-height: unset;
+      padding: 24px;
+    }
+
+    /* On mobile: no hover state — always show default */
+    .card:hover .card__default {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .card:hover .card__hover {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Show the in-flow cart button */
+    .card__mobile-cart {
+      display: block;
+    }
+
+    .card__name {
+      font-size: 22px;
+    }
+
+		.card__badge {
+			right: 24px;
+			top: 24px;
+		}
+
+    .card__price,
+    .card__desc {
+      font-size: 16px;
+    }
+
+    .card__hover-bar {
+      bottom: 24px;
+      left: 24px;
+      right: 24px;
+    }
+
+    .btn-cta {
+      font-size: 16px;
+      padding: 12px 26px 12px 28px;
+    }
+
+		.card__btn-cart.is-mobile {
+			height: 44px;
+			font-size: 16px;
+		}
+
+		.color-swatch {
+			width: 20px;
+			height: 20px;
+		}
+  }
+</style>
+</head>
+<body>
+
+<section class="novinki">
+  <div class="novinki__inner">
+
+    <h2 class="novinki__title">Новинки</h2>
+
+    <div class="novinki__grid">
+
+      <!-- Card 1: Lip Tint -->
+      <div class="card">
+        <!-- Default -->
+        <div class="card__default">
+          <div class="card__img-wrap">
+            <img class="card__img" src="https://i.postimg.cc/9M6Z333p/tiny.png" alt="Lip Tint" loading="lazy" />
+          </div>
+          <div class="card__meta">
+            <div class="card__name-row">
+              <span class="card__name">Lip Tint</span>
+              <span class="card__price">1 600 ₽</span>
+            </div>
+            <p class="card__desc">Стойкий тинт, лёгкое покрытие</p>
+            <!-- Mobile cart (in-flow, touch only) -->
+            <div class="card__mobile-cart">
+              <button class="card__btn-cart is-mobile">
+                <span class="card__colors">
+                  <span class="color-swatch active" style="background:#C87C7C;"></span>
+                  <span class="color-swatch" style="background:#8B2E3E;"></span>
+                  <span class="color-swatch" style="background:#CB6161;"></span>
+                </span>
+                <span class="card__btn-cart-text">
+                  <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.72147 8.6712C4.8822 7.70683 5.71658 7 6.69425 7H21.3057C22.2834 7 23.1178 7.70683 23.2785 8.6712L25.6119 22.6712C25.815 23.8903 24.875 25 23.6391 25H4.36092C3.12504 25 2.18496 23.8903 2.38813 22.6712L4.72147 8.6712Z" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12V7C9 4.23858 11.2386 2 14 2C16.7614 2 19 4.23858 19 7V12" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  В корзину
+                </span>
+              </button>
+            </div>
+          </div>
+					<div class="card__badge">New</div>
+        </div>
+        <!-- Hover -->
+        <div class="card__hover">
+          <img class="card__hover-img" src="https://i.postimg.cc/k40KrrrD/hover-1.jpg" alt="Lip Tint model" />
+          <div class="card__hover-bar">
+            <button class="card__btn-cart">
+              <span class="card__colors">
+                <span class="color-swatch active" style="background:#C87C7C;"></span>
+                <span class="color-swatch" style="background:#8B2E3E;"></span>
+                <span class="color-swatch" style="background:#CB6161;"></span>
+              </span>
+              <span class="card__btn-cart-text">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4.72147 8.6712C4.8822 7.70683 5.71658 7 6.69425 7H21.3057C22.2834 7 23.1178 7.70683 23.2785 8.6712L25.6119 22.6712C25.815 23.8903 24.875 25 23.6391 25H4.36092C3.12504 25 2.18496 23.8903 2.38813 22.6712L4.72147 8.6712Z" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M9 12V7C9 4.23858 11.2386 2 14 2C16.7614 2 19 4.23858 19 7V12" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                В корзину
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Eyeliner -->
+      <div class="card">
+        <div class="card__default">
+          <div class="card__img-wrap">
+            <img class="card__img" src="https://i.postimg.cc/63knsss3/eyeliner.png" alt="Eyeliner" loading="lazy" />
+          </div>
+          <div class="card__meta">
+            <div class="card__name-row">
+              <span class="card__name">Eyeliner</span>
+              <span class="card__price">1 600 ₽</span>
+            </div>
+            <p class="card__desc">Точная линия, водостойкий</p>
+            <div class="card__mobile-cart">
+              <button class="card__btn-cart is-mobile">
+                <span class="card__colors">
+                  <span class="color-swatch active" style="background:#1A1A1A;"></span>
+                  <span class="color-swatch" style="background:#4A2040;"></span>
+                  <span class="color-swatch" style="background:#1B3A5E;"></span>
+                </span>
+                <span class="card__btn-cart-text">
+                  <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.72147 8.6712C4.8822 7.70683 5.71658 7 6.69425 7H21.3057C22.2834 7 23.1178 7.70683 23.2785 8.6712L25.6119 22.6712C25.815 23.8903 24.875 25 23.6391 25H4.36092C3.12504 25 2.18496 23.8903 2.38813 22.6712L4.72147 8.6712Z" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12V7C9 4.23858 11.2386 2 14 2C16.7614 2 19 4.23858 19 7V12" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  В корзину
+                </span>
+              </button>
+            </div>
+          </div>
+					<div class="card__badge">New</div>
+        </div>
+        <div class="card__hover">
+          <img class="card__hover-img" src="https://i.postimg.cc/cHpwqqqv/hover-2.jpg" alt="Eyeliner model" />
+          <div class="card__hover-bar">
+            <button class="card__btn-cart">
+              <span class="card__colors">
+                <span class="color-swatch active" style="background:#1A1A1A;"></span>
+                <span class="color-swatch" style="background:#4A2040;"></span>
+                <span class="color-swatch" style="background:#1B3A5E;"></span>
+              </span>
+              <span class="card__btn-cart-text">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4.72147 8.6712C4.8822 7.70683 5.71658 7 6.69425 7H21.3057C22.2834 7 23.1178 7.70683 23.2785 8.6712L25.6119 22.6712C25.815 23.8903 24.875 25 23.6391 25H4.36092C3.12504 25 2.18496 23.8903 2.38813 22.6712L4.72147 8.6712Z" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M9 12V7C9 4.23858 11.2386 2 14 2C16.7614 2 19 4.23858 19 7V12" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                В корзину
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Blush -->
+      <div class="card">
+        <div class="card__default">
+          <div class="card__img-wrap">
+            <img class="card__img" src="https://i.postimg.cc/zBbKPzQH/blush.png" alt="Blush" loading="lazy" />
+          </div>
+          <div class="card__meta">
+            <div class="card__name-row">
+              <span class="card__name">Blush</span>
+              <span class="card__price">1 600 ₽</span>
+            </div>
+            <p class="card__desc">Нежный румянец</p>
+            <div class="card__mobile-cart">
+              <button class="card__btn-cart is-mobile">
+                <span class="card__colors">
+                  <span class="color-swatch active" style="background:#E8A0A0;"></span>
+                  <span class="color-swatch" style="background:#D47B8F;"></span>
+                  <span class="color-swatch" style="background:#C4606A;"></span>
+                </span>
+                <span class="card__btn-cart-text">
+                  <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.72147 8.6712C4.8822 7.70683 5.71658 7 6.69425 7H21.3057C22.2834 7 23.1178 7.70683 23.2785 8.6712L25.6119 22.6712C25.815 23.8903 24.875 25 23.6391 25H4.36092C3.12504 25 2.18496 23.8903 2.38813 22.6712L4.72147 8.6712Z" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12V7C9 4.23858 11.2386 2 14 2C16.7614 2 19 4.23858 19 7V12" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  В корзину
+                </span>
+              </button>
+            </div>
+          </div>
+					<div class="card__badge">New</div>
+        </div>
+        <div class="card__hover">
+          <img class="card__hover-img" src="https://i.postimg.cc/9FRXR4qN/hover-3.jpg" alt="Blush model" />
+          <div class="card__hover-bar">
+            <button class="card__btn-cart">
+              <span class="card__colors">
+                <span class="color-swatch active" style="background:#E8A0A0;"></span>
+                <span class="color-swatch" style="background:#D47B8F;"></span>
+                <span class="color-swatch" style="background:#C4606A;"></span>
+              </span>
+              <span class="card__btn-cart-text">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4.72147 8.6712C4.8822 7.70683 5.71658 7 6.69425 7H21.3057C22.2834 7 23.1178 7.70683 23.2785 8.6712L25.6119 22.6712C25.815 23.8903 24.875 25 23.6391 25H4.36092C3.12504 25 2.18496 23.8903 2.38813 22.6712L4.72147 8.6712Z" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M9 12V7C9 4.23858 11.2386 2 14 2C16.7614 2 19 4.23858 19 7V12" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                В корзину
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Concealer -->
+      <div class="card">
+        <div class="card__default">
+          <div class="card__img-wrap">
+            <img class="card__img" src="https://i.postimg.cc/qRPyfffM/concealer.png" alt="Concealer" loading="lazy" />
+          </div>
+          <div class="card__meta">
+            <div class="card__name-row">
+              <span class="card__name">Concealer</span>
+              <span class="card__price">1 600 ₽</span>
+            </div>
+            <p class="card__desc">Идеальное перекрытие</p>
+            <div class="card__mobile-cart">
+              <button class="card__btn-cart is-mobile">
+                <span class="card__colors">
+                  <span class="color-swatch active" style="background:#F2D9C0;"></span>
+                  <span class="color-swatch" style="background:#E0BFA0;"></span>
+                  <span class="color-swatch" style="background:#C49A72;"></span>
+                </span>
+                <span class="card__btn-cart-text">
+                  <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.72147 8.6712C4.8822 7.70683 5.71658 7 6.69425 7H21.3057C22.2834 7 23.1178 7.70683 23.2785 8.6712L25.6119 22.6712C25.815 23.8903 24.875 25 23.6391 25H4.36092C3.12504 25 2.18496 23.8903 2.38813 22.6712L4.72147 8.6712Z" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12V7C9 4.23858 11.2386 2 14 2C16.7614 2 19 4.23858 19 7V12" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  В корзину
+                </span>
+              </button>
+            </div>
+          </div>
+					<div class="card__badge">New</div>
+        </div>
+        <div class="card__hover">
+          <img class="card__hover-img" src="https://i.postimg.cc/k40KrrrK/hover-4.jpg" alt="Concealer model" />
+          <div class="card__hover-bar">
+            <button class="card__btn-cart">
+              <span class="card__colors">
+                <span class="color-swatch active" style="background:#F2D9C0;"></span>
+                <span class="color-swatch" style="background:#E0BFA0;"></span>
+                <span class="color-swatch" style="background:#C49A72;"></span>
+              </span>
+              <span class="card__btn-cart-text">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4.72147 8.6712C4.8822 7.70683 5.71658 7 6.69425 7H21.3057C22.2834 7 23.1178 7.70683 23.2785 8.6712L25.6119 22.6712C25.815 23.8903 24.875 25 23.6391 25H4.36092C3.12504 25 2.18496 23.8903 2.38813 22.6712L4.72147 8.6712Z" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M9 12V7C9 4.23858 11.2386 2 14 2C16.7614 2 19 4.23858 19 7V12" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                В корзину
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5: Lipgloss -->
+      <div class="card">
+        <div class="card__default">
+          <div class="card__img-wrap">
+            <img class="card__img" src="https://i.postimg.cc/PxgYGGGb/lipgloss.png" alt="Lipgloss" loading="lazy" />
+          </div>
+          <div class="card__meta">
+            <div class="card__name-row">
+              <span class="card__name">Lipgloss</span>
+              <span class="card__price">1 600 ₽</span>
+            </div>
+            <p class="card__desc">Зеркальный блеск</p>
+            <div class="card__mobile-cart">
+              <button class="card__btn-cart is-mobile">
+                <span class="card__colors">
+                  <span class="color-swatch active" style="background:#E87FA0;"></span>
+                  <span class="color-swatch" style="background:#C45070;"></span>
+                  <span class="color-swatch" style="background:#FF9CB5;"></span>
+                </span>
+                <span class="card__btn-cart-text">
+                  <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.72147 8.6712C4.8822 7.70683 5.71658 7 6.69425 7H21.3057C22.2834 7 23.1178 7.70683 23.2785 8.6712L25.6119 22.6712C25.815 23.8903 24.875 25 23.6391 25H4.36092C3.12504 25 2.18496 23.8903 2.38813 22.6712L4.72147 8.6712Z" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12V7C9 4.23858 11.2386 2 14 2C16.7614 2 19 4.23858 19 7V12" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  В корзину
+                </span>
+              </button>
+            </div>
+          </div>
+					<div class="card__badge">New</div>
+        </div>
+        <div class="card__hover">
+          <img class="card__hover-img" src="https://i.postimg.cc/Y95YcccQ/hover-5.jpg" alt="Lipgloss model" />
+          <div class="card__hover-bar">
+            <button class="card__btn-cart">
+              <span class="card__colors">
+                <span class="color-swatch active" style="background:#E87FA0;"></span>
+                <span class="color-swatch" style="background:#C45070;"></span>
+                <span class="color-swatch" style="background:#FF9CB5;"></span>
+              </span>
+              <span class="card__btn-cart-text">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4.72147 8.6712C4.8822 7.70683 5.71658 7 6.69425 7H21.3057C22.2834 7 23.1178 7.70683 23.2785 8.6712L25.6119 22.6712C25.815 23.8903 24.875 25 23.6391 25H4.36092C3.12504 25 2.18496 23.8903 2.38813 22.6712L4.72147 8.6712Z" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M9 12V7C9 4.23858 11.2386 2 14 2C16.7614 2 19 4.23858 19 7V12" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                В корзину
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6: Eyeshadow -->
+      <div class="card">
+        <div class="card__default">
+          <div class="card__img-wrap">
+            <img class="card__img" src="https://i.postimg.cc/76F0vvvf/eyeshadow.png" alt="Eyeshadow" loading="lazy" />
+          </div>
+          <div class="card__meta">
+            <div class="card__name-row">
+              <span class="card__name">Eyeshadow</span>
+              <span class="card__price">1 600 ₽</span>
+            </div>
+            <p class="card__desc">Насыщенный пигмент</p>
+            <div class="card__mobile-cart">
+              <button class="card__btn-cart is-mobile">
+                <span class="card__colors">
+                  <span class="color-swatch active" style="background:#8B6B7A;"></span>
+                  <span class="color-swatch" style="background:#C4A882;"></span>
+                  <span class="color-swatch" style="background:#4A3550;"></span>
+                </span>
+                <span class="card__btn-cart-text">
+                  <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.72147 8.6712C4.8822 7.70683 5.71658 7 6.69425 7H21.3057C22.2834 7 23.1178 7.70683 23.2785 8.6712L25.6119 22.6712C25.815 23.8903 24.875 25 23.6391 25H4.36092C3.12504 25 2.18496 23.8903 2.38813 22.6712L4.72147 8.6712Z" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12V7C9 4.23858 11.2386 2 14 2C16.7614 2 19 4.23858 19 7V12" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  В корзину
+                </span>
+              </button>
+            </div>
+          </div>
+					<div class="card__badge">New</div>
+        </div>
+        <div class="card__hover">
+          <img class="card__hover-img" src="https://i.postimg.cc/gJC8999V/hover-6.jpg" alt="Eyeshadow model" />
+          <div class="card__hover-bar">
+            <button class="card__btn-cart">
+              <span class="card__colors">
+                <span class="color-swatch active" style="background:#8B6B7A;"></span>
+                <span class="color-swatch" style="background:#C4A882;"></span>
+                <span class="color-swatch" style="background:#4A3550;"></span>
+              </span>
+              <span class="card__btn-cart-text">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4.72147 8.6712C4.8822 7.70683 5.71658 7 6.69425 7H21.3057C22.2834 7 23.1178 7.70683 23.2785 8.6712L25.6119 22.6712C25.815 23.8903 24.875 25 23.6391 25H4.36092C3.12504 25 2.18496 23.8903 2.38813 22.6712L4.72147 8.6712Z" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M9 12V7C9 4.23858 11.2386 2 14 2C16.7614 2 19 4.23858 19 7V12" stroke="#661E24" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                В корзину
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /grid -->
+
+    <!-- CTA -->
+    <div class="novinki__cta">
+      <a href="#" class="btn-cta">
+        Смотреть все
+				<svg width="18" height="13" viewBox="0 0 18 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path d="M0.5 6.5H16.8462" stroke="white" stroke-linecap="round" />
+					<path d="M11.5 0.5L17.5 6.5L11.5 12.5" stroke="white" stroke-linecap="round" stroke-linejoin="round" />
+				</svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>
